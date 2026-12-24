@@ -1,0 +1,13 @@
+openINTP for Mac 0.4.1
+
+The included model is mlx-community/Qwen3-4B-Instruct-2507-4bit.
+Original model by the Qwen Team, converted to 4-bit weights by the MLX community.
+Model files are unmodified. Licensed under the Apache License, Version 2.0.
+See LICENSE-Apache-2.0.txt.
+https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507
+https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit
+
+CPython license is included in runtime/lib/python3.12/LICENSE.txt.
+The bundled package versions are listed in runtime/runtime.json.
+Individual third-party license notices are retained under runtime/lib/python3.12/site-packages.
+Apple MLX and MLX LM are copyright Apple Inc. and contributors, distributed under the MIT License.

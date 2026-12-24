@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f8f8f5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>openINTP</title>
+<link rel="stylesheet" href="app.css"><script src="app.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 6v6l4 2"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 8v8M18 8c0 6-12 1-12 8"/></symbol>
+<symbol id="i-examine" viewBox="0 0 24 24"><path d="M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-record" viewBox="0 0 24 24"><path d="M4 3h16v18H4ZM8 8h8m-8 4h8m-8 4h5"/></symbol>
+<symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5-5.5 2.5 2.5-5.5Z"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M10 5H5v14h14v-5M14 4h6v6m-9 3 9-9"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9 9a3 3 0 1 1 4.2 2.75Q12 12.3 12 14"/><path d="M12 17h.01" stroke-width="2.5"/></symbol>
+<symbol id="i-write" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5M9 15l1-4 8-8a2.12 2.12 0 0 1 3 3l-8 8Z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v2c0 3 2 3 2 5H3c0-2 2-2 2-5ZM9.5 20a3 3 0 0 0 5 0"/></symbol>
+</defs></svg>
+<header>
+<div class="shell top">
+<div class="brand">
+<svg viewBox="0 0 44 44" width="39" height="39" aria-hidden="true">
+<g transform="rotate(-38 22 22)" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="22" cy="22" rx="20" ry="9"/><ellipse cx="22" cy="22" rx="9" ry="20"/></g>
+<circle cx="22" cy="22" r="3.6" fill="currentColor"/><circle cx="37" cy="9" r="4.6" fill="#e5a239" stroke="white" stroke-width="1.5"/></svg>
+<div><span>open</span><b>INTP</b></div></div>
+<div class="row top-actions"><button class="subtle" id="jobs" disabled>正在连接</button>
+<button class="subtle" id="help" data-op="guide" title="重新查看使用引导" aria-label="使用引导"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></button>
+<button class="border" data-op="add" id="add"><svg class="i" aria-hidden="true"><use href="#i-write"/></svg>新记录</button>
+<button class="primary" data-op="quick" id="quick" title="追踪一个问题。按 ⌃⌥空格 可随时快速提问"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>追踪问题</button></div>
+</div></header>
+<div class="shell">
+<div id="connection" hidden role="alert"></div>
+<div id="notice" hidden></div>
+<div class="workbench">
+<aside id="aside">
+<div class="side-top">
+<div class="tabs" role="group" aria-label="切换记录类型">
+<button data-tab="research" id="research-tab" aria-pressed="true">自主研究<span id="unread" hidden></span></button>
+<button data-tab="questions" aria-pressed="false">问题 <span id="qn"></span></button>
+<button data-tab="events" aria-pressed="false">观察 <span id="en"></span></button>
+</div>
+<label class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="filter" type="search" aria-label="搜索记录" placeholder="查找问题或线索"></label>
+<label id="topic-picker" hidden><span class="sr">切换研究题目</span><select id="topic"></select></label>
+</div>
+<div id="list"><p class="quiet">正在读取本地记录…</p></div>
+<section id="research-settings" hidden aria-label="自主研究设置">
+<div class="wrap switches">
+<button role="switch" aria-checked="false" id="research-enabled" data-op="r-enabled">自动推进</button>
+<button role="switch" aria-checked="false" id="research-notify" data-op="r-notify">新发现通知</button>
+</div>
+<small id="notification-note">有新发现时，通过这台 Mac 提醒你。</small>
+<button hidden data-op="settings" class="subtle" id="notification-settings">打开系统通知设置</button>
+<div id="research-activity"></div>
+</section>
+<div class="side-controls">
+<div class="between"><button class="border" data-op="review"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>复查线索</button>
+<button id="export" class="subtle" data-op="export"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>导出</button></div>
+<label class="between" for="auto">后台复查<input type="checkbox" id="auto" role="switch"></label>
+<small>空闲时复查旧材料、自动追问，也会从异常观察中提出新问题。</small>
+</div>
+</aside>
+<main id="main">
+<button id="back" class="subtle" data-op="back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>返回记录</button>
+<div id="content" tabindex="-1"></div>
+<form id="reply-form" hidden>
+<label for="reply-text">接着聊</label>
+<div class="reply-box">
+<textarea id="reply-text" required rows="2" maxlength="1000" placeholder="提个反例，或告诉它你还想知道什么…"></textarea>
+<button class="primary" type="submit" id="reply-submit"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>发送</button>
+</div>
+</form>
+<div id="research-history" hidden></div>
+</main>
+</div></div>
+<dialog id="modal" aria-labelledby="modal-title"><form id="form">
+<div class="between modal-head"><h2 id="modal-title"></h2><button type="button" data-op="cancel" class="subtle" aria-label="关闭"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<div id="fields"></div>
+<div role="alert" id="form-error" hidden></div>
+<div class="modal-foot row" id="buttons"><button type="button" data-op="cancel" class="subtle">取消</button><button type="submit" id="submit" class="primary">保存</button></div>
+</form></dialog>
+<dialog id="guide" aria-labelledby="guide-title">
+ <div class="guide-shell">
+  <div class="guide-header between">
+   <div class="row"><strong>使用引导</strong><span id="guide-step" class="quiet"></span></div>
+   <div class="guide-dots" aria-hidden="true"><span></span><span></span></div>
+   <button type="button" data-op="guide-skip" class="subtle" id="guide-skip">跳过引导</button>
+  </div>
+  <div class="guide-body" id="guide-body">
+   <div id="guide-art" aria-hidden="true">
+    <svg width="212" height="100" viewBox="0 0 212 100" fill="none">
+     <defs>
+      <radialGradient id="pearl" cx=".3" cy=".2" r=".85"><stop stop-color="#a6d9ff"/><stop offset=".48" stop-color="#4e92e3"/><stop offset="1" stop-color="#174375"/></radialGradient>
+      <radialGradient id="amber" cx=".3" cy=".25" r=".85"><stop stop-color="#fff7d2"/><stop offset=".6" stop-color="#ffc660"/><stop offset="1" stop-color="#eb9319"/></radialGradient>
+     </defs>
+     <g stroke="#3467a8" stroke-width="1.3">
+      <ellipse cx="106" cy="50" rx="76" ry="31" opacity=".17" stroke-dasharray="2 5"/>
+      <ellipse cx="106" cy="50" rx="56" ry="22" transform="rotate(-39 106 50)" opacity=".95"/>
+      <ellipse cx="106" cy="50" rx="56" ry="22" transform="rotate(39 106 50)" opacity=".58"/>
+     </g>
+     <circle cx="106" cy="50" r="16" fill="url(#pearl)"/>
+     <circle cx="147" cy="13.8" r="7" fill="url(#amber)" stroke="white" stroke-width="1.5"/>
+     <circle cx="65" cy="86" r="4" fill="#4e87c4" stroke="white" stroke-width="1.5"/>
+     <circle cx="41" cy="34" r="2.5" fill="#98afcb"/><circle cx="176" cy="62" r="2.5" fill="#98afcb"/>
+    </svg>
+   </div>
+   <div class="bell-art" id="guide-bell" hidden aria-hidden="true"><svg class="i"><use href="#i-bell"/></svg></div>
+   <h1 id="guide-title" tabindex="-1"></h1>
+   <p id="guide-subtitle"></p>
+   <div id="guide-personal">
+    <label class="sr" for="guide-question">你想追踪什么问题？</label>
+    <textarea id="guide-question" rows="3" maxlength="1500" placeholder="写下一个你想弄明白的问题…" aria-describedby="guide-hint"></textarea>
+    <div class="between" id="guide-hint"><small>以后按 ⌃⌥空格，随时快速提问。</small><small>⌘ 回车继续</small></div>
+   </div>
+   <div id="guide-summary" hidden></div>
+   <p id="guide-error" role="alert" hidden></p>
+  </div>
+  <div class="guide-footer between">
+   <button type="button" data-op="guide-back" id="guide-back" class="subtle"><svg class="i"><use href="#i-back"/></svg>上一步</button>
+   <small id="guide-replay">可在“帮助”菜单中重新查看。</small>
+   <div class="row">
+    <button type="button" class="border" data-op="guide-later" id="guide-later" hidden>暂不开启</button>
+    <button type="button" class="primary" data-op="guide-next" id="guide-next">继续</button>
+   </div>
+  </div>
+ </div>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body></html>
