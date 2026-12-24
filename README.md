@@ -2,15 +2,15 @@
 
 把一个一直想弄明白的问题交给 openINTP。它会整理几种可能的解释，把后来的观察和旧问题放在一起复查，遇到值得追问的发现再提醒你。
 
-**[下载 0.4.1 安装包](https://github.com/huanyu16/openINTP/releases/tag/v0.4.1)** · [从源码构建](#构建) · [安装镜像说明](Installer/README.md)
+**[直接下载 openINTP 0.4.1 · Apple 芯片 Mac · 2.09 GB](https://github.com/huanyu16/openINTP/releases/download/v0.4.1/openINTP-0.4.1-arm64.dmg)** · [版本说明](https://github.com/huanyu16/openINTP/releases/tag/v0.4.1) · [SHA-256 校验文件](https://github.com/huanyu16/openINTP/releases/download/v0.4.1/openINTP-0.4.1-arm64.dmg.sha256)
 
-针对 Apple 芯片 Mac，最低部署目标为 macOS 15.0。实机环境为 macOS 27.2.1。安装包约 2.09 GB，内含离线模型和运行环境。无需账号或 API Key。此构建用于本机试用，尚未通过 Apple 公证。
+适用于 Apple 芯片 Mac，最低部署目标为 macOS 15.0。实机环境为 macOS 27.2.1。安装包内含离线模型和运行环境，无需登录或配置 API Key。**本版尚未通过 Apple 公证，macOS 可能会阻止首次打开。**
 
 ![首次打开 openINTP 的个人问题输入界面](docs/first-launch.png)
 
 ## 从安装到第一条研究
 
-1. 在上方发布页下载以 .dmg 结尾的文件。打开 DMG，把 openINTP 拖到「拖到这里安装」。这个文件夹指向系统「应用程序」。复制完成后从「应用程序」打开 openINTP。
+1. 点击上方「直接下载」，打开下载好的 DMG。把 openINTP 拖到「拖到这里安装」，复制完成后从「应用程序」打开 openINTP。
 2. 写下一个自己关心的问题，或者跳过。从「帮助」菜单可以重新进入引导。对已有用户，升级沿用原来的完成状态。
 3. 自行选择是否开启系统提醒。关闭提醒后，研究结果仍会保存在应用里。
 4. 在研究页查看分析，补充证据或继续问。点「追踪问题」可开始另一个方向。菜单栏和 ⌃⌥空格 可打开快速提问，快捷键被占用时请用菜单。
